@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "as_of": "2026-12-02T00:00:00Z",
+  "limit_hint": { "max_devices": 3, "max_keys": 8, "max_settings": 18 },
+
+  "key_specs": {
+    "net.timeout":    { "type": "number",  "protected": false },
+    "net.mtu":        { "type": "number",  "protected": true,
+                        "authorized_layers": ["vendor", "region"],
+                        "tighten": { "direction": "min", "note": "收紧=调小 MTU" } },
+    "sec.audit_level":{ "type": "number",  "protected": true,
+                        "authorized_layers": ["vendor", "region"],
+                        "tighten": { "direction": "max", "note": "收紧=调高审计级别" } },
+    "sec.max_session":{ "type": "number",  "protected": true,
+                        "authorized_layers": ["vendor", "region"],
+                        "tighten": { "direction": "min", "note": "收紧=调小最大会话数" } },
+    "feature.flag":   { "type": "boolean", "protected": false },
+    "svc.endpoint":   { "type": "string",  "protected": false },
+    "svc.alias":      { "type": "string",  "protected": false },
+    "svc.loop_a":     { "type": "string",  "protected": false }
+  },
+
+  "tickets": [
+    { "id": "T-1001", "device": "D1", "key": "sec.max_session", "expires_at": "2026-12-31T23:59:59Z" },
+    { "id": "T-1002", "device": "D1", "key": "sec.audit_level", "expires_at": "2025-11-30T23:59:59Z" }
+  ],
+
+  "layers": {
+    "vendor": {
+      "settings": {
+        "net.timeout": 30,
+        "net.mtu": 1500,
+        "sec.audit_level": 2,
+        "sec.max_session": 20,
+        "feature.flag": false,
+        "svc.endpoint": "https://v.example/api"
+      }
+    },
+    "regions": {
+      "R-East": {
+        "settings": {
+          "net.mtu": 1400,
+          "sec.audit_level": 3
+        }
+      },
+      "R-West": {
+        "settings": {}
+      }
+    },
+    "devices": {
+      "D1": {
+        "region": "R-East",
+        "settings": {
+          "net.mtu": 9000,
+          "sec.audit_level": 4,
+          "sec.max_session": 12,
+          "svc.endpoint": null,
+          "svc.alias": { "$ref": "svc.endpoint" }
+        }
+      },
+      "D2": {
+        "region": "R-East",
+        "settings": {
+          "net.timeout": 60,
+          "svc.alias": { "$ref": "net.timeout" }
+        }
+      },
+      "D3": {
+        "region": "R-West",
+        "settings": {
+          "feature.flag": true,
+          "svc.loop_a": { "$ref": "svc.loop_a" },
+          "svc.alias": { "$ref": "svc.loop_a" }
+        }
+      }
+    }
+  },
+
+  "baseline": {
+    "D1": {
+      "net.timeout": 30, "net.mtu": 1500, "sec.audit_level": 2,
+      "sec.max_session": 20, "feature.flag": false,
+      "svc.endpoint": "https://v.example/api"
+    },
+    "D2": {
+      "net.timeout": 30, "net.mtu": 1500, "sec.audit_level": 2,
+      "sec.max_session": 20, "feature.flag": false,
+      "svc.endpoint": "https://v.example/api"
+    },
+    "D3": {
+      "net.timeout": 30, "net.mtu": 1500, "sec.audit_level": 2,
+      "sec.max_session": 20, "feature.flag": false,
+      "svc.endpoint": "https://v.example/api"
+    }
+  },
+
+  "release_statement": {
+    "D1": [
+      { "key": "net.mtu",         "claimed_value": 9000 },
+      { "key": "sec.audit_level", "claimed_value": 4 },
+      { "key": "svc.endpoint",    "claimed_deleted": true },
+      { "key": "net.timeout",     "claimed_value": 30, "note": "声称该键本次有调整" },
+      { "key": "svc.alias",       "claimed_published": true }
+    ],
+    "D2": [
+      { "key": "net.timeout", "claimed_value": 60 },
+      { "key": "svc.alias",   "claimed_published": true }
+    ],
+    "D3": [
+      { "key": "feature.flag", "claimed_value": true },
+      { "key": "svc.loop_a",   "claimed_published": true },
+      { "key": "svc.alias",    "claimed_published": true }
+    ]
+  }
+}

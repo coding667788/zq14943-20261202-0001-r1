@@ -1,0 +1,414 @@
+{
+  "D1": {
+    "merged": {
+      "net.timeout": 30,
+      "net.mtu": 1400,
+      "sec.audit_level": 3,
+      "sec.max_session": 12,
+      "feature.flag": false,
+      "svc.alias": {
+        "$ref": "svc.endpoint"
+      }
+    },
+    "source_layer": {
+      "net.timeout": "vendor",
+      "net.mtu": "region",
+      "sec.audit_level": "region",
+      "sec.max_session": "device",
+      "feature.flag": "vendor",
+      "svc.alias": "device"
+    },
+    "rejections": [
+      {
+        "key": "net.mtu",
+        "category": "PROTECTED_UNAUTHORIZED",
+        "detail": "本机层 无权修改受保护键 net.mtu（授权层：vendor/region）"
+      },
+      {
+        "key": "sec.audit_level",
+        "category": "TICKET_EXPIRED",
+        "detail": "本机收紧 sec.audit_level：票据 T-1002 已于 2025-11-30T23:59:59Z 过期"
+      }
+    ],
+    "ref_status": {
+      "net.timeout": {
+        "publishable": true,
+        "reason": null,
+        "resolved": 30,
+        "evidence": [
+          "net.timeout"
+        ]
+      },
+      "net.mtu": {
+        "publishable": true,
+        "reason": null,
+        "resolved": 1400,
+        "evidence": [
+          "net.mtu"
+        ]
+      },
+      "sec.audit_level": {
+        "publishable": true,
+        "reason": null,
+        "resolved": 3,
+        "evidence": [
+          "sec.audit_level"
+        ]
+      },
+      "sec.max_session": {
+        "publishable": true,
+        "reason": null,
+        "resolved": 12,
+        "evidence": [
+          "sec.max_session"
+        ]
+      },
+      "feature.flag": {
+        "publishable": true,
+        "reason": null,
+        "resolved": false,
+        "evidence": [
+          "feature.flag"
+        ]
+      },
+      "svc.alias": {
+        "publishable": false,
+        "reason": "REF_DANGLING",
+        "resolved": null,
+        "evidence": [
+          "svc.alias",
+          "->",
+          "svc.endpoint",
+          "（目标缺失/已被删除）"
+        ]
+      }
+    },
+    "published_view": {
+      "net.timeout": 30,
+      "net.mtu": 1400,
+      "sec.audit_level": 3,
+      "sec.max_session": 12,
+      "feature.flag": false
+    }
+  },
+  "D2": {
+    "merged": {
+      "net.timeout": 60,
+      "net.mtu": 1400,
+      "sec.audit_level": 3,
+      "sec.max_session": 20,
+      "feature.flag": false,
+      "svc.endpoint": "https://v.example/api",
+      "svc.alias": {
+        "$ref": "net.timeout"
+      }
+    },
+    "source_layer": {
+      "net.timeout": "device",
+      "net.mtu": "region",
+      "sec.audit_level": "region",
+      "sec.max_session": "vendor",
+      "feature.flag": "vendor",
+      "svc.endpoint": "vendor",
+      "svc.alias": "device"
+    },
+    "rejections": [],
+    "ref_status": {
+      "net.timeout": {
+        "publishable": true,
+        "reason": null,
+        "resolved": 60,
+        "evidence": [
+          "net.timeout"
+        ]
+      },
+      "net.mtu": {
+        "publishable": true,
+        "reason": null,
+        "resolved": 1400,
+        "evidence": [
+          "net.mtu"
+        ]
+      },
+      "sec.audit_level": {
+        "publishable": true,
+        "reason": null,
+        "resolved": 3,
+        "evidence": [
+          "sec.audit_level"
+        ]
+      },
+      "sec.max_session": {
+        "publishable": true,
+        "reason": null,
+        "resolved": 20,
+        "evidence": [
+          "sec.max_session"
+        ]
+      },
+      "feature.flag": {
+        "publishable": true,
+        "reason": null,
+        "resolved": false,
+        "evidence": [
+          "feature.flag"
+        ]
+      },
+      "svc.endpoint": {
+        "publishable": true,
+        "reason": null,
+        "resolved": "https://v.example/api",
+        "evidence": [
+          "svc.endpoint"
+        ]
+      },
+      "svc.alias": {
+        "publishable": false,
+        "reason": "REF_TYPE_MISMATCH",
+        "resolved": null,
+        "evidence": [
+          "svc.alias",
+          "->",
+          "net.timeout",
+          "（目标值 60 类型 int ≠ 本键规格 string）"
+        ]
+      }
+    },
+    "published_view": {
+      "net.timeout": 60,
+      "net.mtu": 1400,
+      "sec.audit_level": 3,
+      "sec.max_session": 20,
+      "feature.flag": false,
+      "svc.endpoint": "https://v.example/api"
+    }
+  },
+  "D3": {
+    "merged": {
+      "net.timeout": 30,
+      "net.mtu": 1500,
+      "sec.audit_level": 2,
+      "sec.max_session": 20,
+      "feature.flag": true,
+      "svc.endpoint": "https://v.example/api",
+      "svc.loop_a": {
+        "$ref": "svc.loop_a"
+      },
+      "svc.alias": {
+        "$ref": "svc.loop_a"
+      }
+    },
+    "source_layer": {
+      "net.timeout": "vendor",
+      "net.mtu": "vendor",
+      "sec.audit_level": "vendor",
+      "sec.max_session": "vendor",
+      "feature.flag": "device",
+      "svc.endpoint": "vendor",
+      "svc.loop_a": "device",
+      "svc.alias": "device"
+    },
+    "rejections": [],
+    "ref_status": {
+      "net.timeout": {
+        "publishable": true,
+        "reason": null,
+        "resolved": 30,
+        "evidence": [
+          "net.timeout"
+        ]
+      },
+      "net.mtu": {
+        "publishable": true,
+        "reason": null,
+        "resolved": 1500,
+        "evidence": [
+          "net.mtu"
+        ]
+      },
+      "sec.audit_level": {
+        "publishable": true,
+        "reason": null,
+        "resolved": 2,
+        "evidence": [
+          "sec.audit_level"
+        ]
+      },
+      "sec.max_session": {
+        "publishable": true,
+        "reason": null,
+        "resolved": 20,
+        "evidence": [
+          "sec.max_session"
+        ]
+      },
+      "feature.flag": {
+        "publishable": true,
+        "reason": null,
+        "resolved": true,
+        "evidence": [
+          "feature.flag"
+        ]
+      },
+      "svc.endpoint": {
+        "publishable": true,
+        "reason": null,
+        "resolved": "https://v.example/api",
+        "evidence": [
+          "svc.endpoint"
+        ]
+      },
+      "svc.loop_a": {
+        "publishable": false,
+        "reason": "REF_CYCLE",
+        "resolved": null,
+        "evidence": [
+          "svc.loop_a",
+          "->",
+          "svc.loop_a（成环）"
+        ]
+      },
+      "svc.alias": {
+        "publishable": false,
+        "reason": "REF_CYCLE",
+        "resolved": null,
+        "evidence": [
+          "svc.alias",
+          "->",
+          "svc.loop_a",
+          "->",
+          "svc.loop_a（成环）"
+        ]
+      }
+    },
+    "published_view": {
+      "net.timeout": 30,
+      "net.mtu": 1500,
+      "sec.audit_level": 2,
+      "sec.max_session": 20,
+      "feature.flag": true,
+      "svc.endpoint": "https://v.example/api"
+    }
+  },
+  "findings": [
+    {
+      "device": "D1",
+      "key": "net.mtu",
+      "category": "TRUE_CHANGE",
+      "detail": "1500 -> 1400",
+      "source_layer": "region"
+    },
+    {
+      "device": "D1",
+      "key": "net.mtu",
+      "category": "FALSE_CHANGE",
+      "detail": "声称 9000，实际可发布值 1400",
+      "source_layer": "region"
+    },
+    {
+      "device": "D1",
+      "key": "sec.audit_level",
+      "category": "TRUE_CHANGE",
+      "detail": "2 -> 3",
+      "source_layer": "region"
+    },
+    {
+      "device": "D1",
+      "key": "sec.audit_level",
+      "category": "FALSE_CHANGE",
+      "detail": "声称 4，实际可发布值 3",
+      "source_layer": "region"
+    },
+    {
+      "device": "D1",
+      "key": "sec.max_session",
+      "category": "TRUE_CHANGE",
+      "detail": "20 -> 12",
+      "source_layer": "device"
+    },
+    {
+      "device": "D1",
+      "key": "sec.max_session",
+      "category": "OMISSION",
+      "detail": "真实差异存在但发布声明未提报该键",
+      "source_layer": "device"
+    },
+    {
+      "device": "D1",
+      "key": "svc.alias",
+      "category": "FALSE_CHANGE",
+      "detail": "声称可发布，实际被 REF_DANGLING 阻断；证据链：svc.alias -> svc.endpoint （目标缺失/已被删除）",
+      "source_layer": "device"
+    },
+    {
+      "device": "D1",
+      "key": "svc.endpoint",
+      "category": "TRUE_DELETION",
+      "detail": "基线有值 'https://v.example/api'，已被显式空值删除",
+      "source_layer": "device"
+    },
+    {
+      "device": "D2",
+      "key": "net.mtu",
+      "category": "TRUE_CHANGE",
+      "detail": "1500 -> 1400",
+      "source_layer": "region"
+    },
+    {
+      "device": "D2",
+      "key": "net.mtu",
+      "category": "OMISSION",
+      "detail": "真实差异存在但发布声明未提报该键",
+      "source_layer": "region"
+    },
+    {
+      "device": "D2",
+      "key": "net.timeout",
+      "category": "TRUE_CHANGE",
+      "detail": "30 -> 60",
+      "source_layer": "device"
+    },
+    {
+      "device": "D2",
+      "key": "sec.audit_level",
+      "category": "TRUE_CHANGE",
+      "detail": "2 -> 3",
+      "source_layer": "region"
+    },
+    {
+      "device": "D2",
+      "key": "sec.audit_level",
+      "category": "OMISSION",
+      "detail": "真实差异存在但发布声明未提报该键",
+      "source_layer": "region"
+    },
+    {
+      "device": "D2",
+      "key": "svc.alias",
+      "category": "FALSE_CHANGE",
+      "detail": "声称可发布，实际被 REF_TYPE_MISMATCH 阻断；证据链：svc.alias -> net.timeout （目标值 60 类型 int ≠ 本键规格 string）",
+      "source_layer": "device"
+    },
+    {
+      "device": "D3",
+      "key": "feature.flag",
+      "category": "TRUE_CHANGE",
+      "detail": "False -> True",
+      "source_layer": "device"
+    },
+    {
+      "device": "D3",
+      "key": "svc.alias",
+      "category": "FALSE_CHANGE",
+      "detail": "声称可发布，实际被 REF_CYCLE 阻断；证据链：svc.alias -> svc.loop_a -> svc.loop_a（成环）",
+      "source_layer": "device"
+    },
+    {
+      "device": "D3",
+      "key": "svc.loop_a",
+      "category": "FALSE_CHANGE",
+      "detail": "声称可发布，实际被 REF_CYCLE 阻断；证据链：svc.loop_a -> svc.loop_a（成环）",
+      "source_layer": "device"
+    }
+  ]
+}
